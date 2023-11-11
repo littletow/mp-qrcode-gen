@@ -115,15 +115,15 @@ impl MainApp {
     fn load_data(&self) {
         let gimg = &self.img_gzh;
         println!("1-{:?}", gimg.size());
-        let filedata = self.decoder.from_filename("./images/url.png").unwrap();
+        let filedata = self.decoder.from_filename("./images/gzh.png").unwrap();
         let framedata = filedata.frame(0).unwrap();
-        let ndata = self.decoder.resize_image(&framedata, [88, 88]).unwrap();
+        let ndata = self.decoder.resize_image(&framedata, [241, 88]).unwrap();
         let nbm = ndata.as_bitmap().unwrap();
         gimg.set_bitmap(Some(&nbm));
 
         let wimg = &self.img_wander;
         println!("1-{:?}", wimg.size());
-        let wdata = self.decoder.from_filename("./images/url.png").unwrap();
+        let wdata = self.decoder.from_filename("./images/wander.jpg").unwrap();
         let wframedata = wdata.frame(0).unwrap();
         let wndata = self.decoder.resize_image(&wframedata, [88, 88]).unwrap();
         let wnbm = wndata.as_bitmap().unwrap();
