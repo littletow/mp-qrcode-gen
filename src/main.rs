@@ -11,6 +11,10 @@ use serde_json::Value;
 use std::io::Read;
 use std::{cell::RefCell, fs::File, io::Write};
 
+
+static EMBEDDED_IMAGE1: &[u8] = include_bytes!(".\\..\\images\\gzh.png");
+static EMBEDDED_IMAGE2: &[u8] = include_bytes!(".\\..\\images\\wander.jpg");
+
 #[derive(Default, NwgUi)]
 pub struct MainApp {
     #[nwg_control(size: (400, 590), position: (300, 300), title: "小工具-生成小程序码", flags: "WINDOW|VISIBLE")]
@@ -115,7 +119,8 @@ impl MainApp {
     fn load_data(&self) {
         let gimg = &self.img_gzh;
         println!("1-{:?}", gimg.size());
-        let filedata = self.decoder.from_filename("./images/gzh.png").unwrap();
+        let filedata = self.decoder.from_stream(EMBEDDED_IMAGE1).unwrap();
+        // let filedata = self.decoder.from_filename("./images/gzh.png").unwrap();
         let framedata = filedata.frame(0).unwrap();
         let ndata = self.decoder.resize_image(&framedata, [241, 88]).unwrap();
         let nbm = ndata.as_bitmap().unwrap();
@@ -123,7 +128,8 @@ impl MainApp {
 
         let wimg = &self.img_wander;
         println!("1-{:?}", wimg.size());
-        let wdata = self.decoder.from_filename("./images/wander.jpg").unwrap();
+        let wdata = self.decoder.from_stream(EMBEDDED_IMAGE2).unwrap();
+        // let wdata = self.decoder.from_filename("./images/wander.jpg").unwrap();
         let wframedata = wdata.frame(0).unwrap();
         let wndata = self.decoder.resize_image(&wframedata, [88, 88]).unwrap();
         let wnbm = wndata.as_bitmap().unwrap();
